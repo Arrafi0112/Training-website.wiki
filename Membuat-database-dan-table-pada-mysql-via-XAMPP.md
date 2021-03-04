@@ -15,15 +15,76 @@ MySQL adalah sistem manajemen database relasional open source (RDBMS) dengan cli
 
 Di bawah ini kami akan membahas satu per satu mengenai sejumlah software yang terkait dalam RDBMS: 
 
-*Database
+* Database
 Dalam bahasa yang sederhana, database adalah sekumpulan data yang terstruktur. Anggap saja Anda sedang berpose selfie: yang dilakukan pastilah menekan tombol kamera depan, lalu mengabadikan potret diri. Foto selfie yang diambil adalah data, sedangkan galeri foto merupakan database. Database adalah tempat untuk menyimpan dan mengelola data. Kata “relasional” berarti data yang disimpan di dataset dikelola sebagai tabel. Setiap tabel saling terkait. Jika software tidak mendukung model data relasional, maka yang dipanggil hanyalah DBMS.
 
-*Open Source
+* Open Source
 Jika suatu software atau tool dikatakan open source, maka itu berarti Anda bebas menginstall, menggunakan, bahkan memodifikasikannya. Anda pun dapat mempelajari dan mengkustomisasikan source code-nya agar software bisa diatur dan diubah sesuai keinginan dan kebutuhan Anda. Hanya saja, aktivitas yang Anda lakukan tak hanya tergantung pada situasi dan kondisi, tapi juga ditentukan oleh GPL (GNU Public License). Lisensi berbayar tersedia bagi Anda yang menginginkan fleksibilitas terhadap kepemilikan dan bantuan tingkat lanjut (premium).
 
-*Client-server Model
+* Client-server Model
 Komputer yang memasang dan menjalankan software RDBMS disebut sebagai client. Agar bisa mengakses data, komputer harus terhubung dengan server RDBMS terlebih dulu. Keadaan seperti inilah yang disebut client-server.
 
 berikut langkah langkah membuat database beserta isinya:
 
-1. 
+1. Buka aplikasi XAMPP dan start module mysql.
+
+2. Masuk ke cmd kemudian masuk ke direktori xampp/mysql/bin dan lakukan login root.
+> cd xampp/mysql/bin/mysql.exe -u root -p
+
+3. Buat database baru, ketika konfigurasi mysql selalu akhiri dengan lambang ";" untuk menandakan kalau konfigurasi sudah selesai.
+> create database gudang;
+
+4. kemudian buat table baru sebagai untuk mengisi databasenya sesuai rancangan yang dibuat.
+> create table admin (
+idAdmin INT(25) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+	username VARCHAR(25) NOT NULL,
+	password VARCHAR(25) NOT NULL,
+	reg_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP);
+
+CREATE TABLE kategori (
+    IDkategori int(255) NOT NULL,
+    kategori varchar(255) NOT NULL,
+    PRIMARY KEY (IDkategori)
+    );
+
+CREATE TABLE supplier (
+    IDsupplier int(255) NOT NULL,
+    nama varchar(255) NOT NULL,
+    alamat varchar(255) NOT NULL,
+    tlp varchar(255) NOT NULL,
+    PRIMARY KEY (IDsupplier)
+    );
+
+CREATE TABLE barang (
+    IDbarang int(255)NOT NULL,
+    nama varchar(255) NOT NULL,
+    jumlah int(255) NOT NULL,
+    satuan varchar(255) NOT NULL,
+    hargasatuan int(255) NOT NULL,
+    IDkategori int(255),
+    IDsupplier int(255),
+    PRIMARY KEY (IDbarang),
+    FOREIGN KEY (IDkategori) REFERENCES kategori(IDkategori),
+    FOREIGN KEY (IDsupplier) REFERENCES supplier(IDsupplier)
+    );
+
+CREATE TABLE barangkeluar (
+	idbarangkeluar INT(255) NOT NULL,
+	tglkeluar date NOT NULL,
+	jumlahkeluar VARCHAR(255) NOT NULL,
+    	IDbarang int(255) NOT NULL,
+    	PRIMARY KEY (idbarangkeluar),
+    	FOREIGN KEY (IDbarang) REFERENCES barang(IDbarang),
+	reg_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    );
+
+CREATE TABLE barangmasuk (
+	idbarangmasuk INT(255) NOT NULL,
+	tglmasuk date NOT NULL,
+	jumlahmasuk VARCHAR(255) NOT NULL,
+    	IDbarang int(255) NOT NULL,
+    	PRIMARY KEY (idbarangmasuk),
+    	FOREIGN KEY (IDbarang) REFERENCES barang(IDbarang),
+	reg_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    );
+
