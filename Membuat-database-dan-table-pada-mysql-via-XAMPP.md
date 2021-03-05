@@ -64,12 +64,12 @@ idAdmin INT(25) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     idKategori int(255),
     idSupplier int(255),
     PRIMARY KEY (idBarang),
-    FOREIGN KEY (idKategori) REFERENCES kategori(IDkategori),
-    FOREIGN KEY (idSupplier) REFERENCES supplier(IDsupplier)
+    FOREIGN KEY (idKategori) REFERENCES kategori(idKategori),
+    FOREIGN KEY (idSupplier) REFERENCES supplier(idSupplier)
     );
 
 > create table barangkeluar (
-	idbarangkeluar INT(255) NOT NULL,
+        idbarangkeluar INT(255) NOT NULL,
 	tglkeluar date NOT NULL,
 	jumlahkeluar VARCHAR(255) NOT NULL,
     	IDbarang int(255) NOT NULL,
@@ -88,11 +88,84 @@ idAdmin INT(25) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	reg_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     );
 
-* INT
-* VARCHAR
-* TIMESTAMP
-* PRIMARY KEY 
-* FOREIGN KEY
+Just Info
+* INT/Integer digunakan untuk merujuk kepada tipe data apapun yang merepresentasikan bilangan bulat, atau beberapa bagian dari bilangan bulat.
+* VARCHAR digunakan untuk menyimpan data alfanumerik yang memiliki panjang variabel.
+* TIMESTAMP adalah nilai-nilai yang dikonversi dari saat ini zona waktu ke zona waktu UTC untuk penyimpanan, dan diubah kembali dari UTC zona waktu saat ini untuk pengambilan. 
+* PRIMARY KEY adalah suatu nilai dalam basis data yang digunakan untuk mengidentifikasi suatu baris dalam tabel.
+* FOREIGN KEY merupakan suatu atribut untuk melengkapi hubungan yang menunjukan ke induknya, itu artinya field pada tabel merupakan kunci tamu dari tabel lain.
 
-5. Kemudian isi table databasenya dengan perintah insert.
+5. Cek tables yang baru saja dibuat
+> show tables;
 
+6. Kemudian isi table databasenya dengan perintah insert.
+* Table admin
+> insert into admin (idAdmin,username,password)
+values ('1','joko','kopi');
+
+> insert into admin (idAdmin,username,password)
+values ('2','joki','susu');
+
+> insert into admin (idAdmin,username,password)
+values ('3','jaka','teh');
+
+* Table kategori
+> insert into kategori (IDkategori,kategori)
+values ('1','teh');
+
+> insert into kategori (IDkategori,kategori)
+values ('2','kopi');
+
+> insert into kategori (IDkategori,kategori)
+values ('4','gula');
+
+* Table supplier
+> insert into supplier (idSupplier,nama,alamat,tlp)
+values ('10','alpha','bogor','088214781920');
+
+> insert into supplier (idSupplier,nama,alamat,tlp)
+values ('13','angela','bandung','088214781230');
+
+> insert into supplier (idSupplier,nama,alamat,tlp)
+values ('15','saber','malang','088214781420');
+
+* Table barang
+> insert into barang (idBarang,nama,jumlah,satuan,hargasatuan,IDkategori,IDsupplier)
+values ('20','kopiluwak','1000','kilogram','500000','2','10');
+
+> insert into barang (idBarang,nama,jumlah,satuan,hargasatuan,IDkategori,IDsupplier)
+values ('22','sususapi','1200','liter','300000','3','13');
+
+> insert into barang (idBarang,nama,jumlah,satuan,hargasatuan,IDkategori,IDsupplier)
+values ('25','tehpucuk','500','kilogram','250000','1','15');
+
+* Table barangkeluar
+> insert into barangkeluar (idbarangkeluar,tglkeluar,jumlahkeluar,IDbarang)
+values ('30','2021-01-18','500unit','20');
+
+> insert into barangkeluar (idbarangkeluar,tglkeluar,jumlahkeluar,IDbarang)
+values ('32','2021-01-20','250unit','22');
+
+> insert into barangkeluar (idbarangkeluar,tglkeluar,jumlahkeluar,IDbarang)
+values ('35','2021-02-14','300unit','25');
+
+* Table barangmasuk
+> insert into barangmasuk (idbarangmasuk,tglmasuk,jumlahmasuk,IDbarang)
+values ('40','2021-01-17','600unit','20');
+
+> insert into barangmasuk (idbarangmasuk,tglmasuk,jumlahmasuk,IDbarang)
+values ('42','2021-01-18','350unit','22');
+
+> insert into barangmasuk (idbarangmasuk,tglmasuk,jumlahmasuk,IDbarang)
+values ('45','2021-02-10','450unit','25');
+
+7. Kemudian select semua table yang sudah diinsert tadi.
+* Table admin
+
+* Table kategori
+
+* Table supplier
+
+* Table barangkeluar
+
+* Table barangmasuk
