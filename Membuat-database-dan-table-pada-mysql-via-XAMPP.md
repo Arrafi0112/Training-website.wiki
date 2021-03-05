@@ -41,50 +41,58 @@ idAdmin INT(25) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	password VARCHAR(25) NOT NULL,
 	reg_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP);
 
-CREATE TABLE kategori (
-    IDkategori int(255) NOT NULL,
+> create tabel kategori (
+    idKategori int(255) NOT NULL,
     kategori varchar(255) NOT NULL,
-    PRIMARY KEY (IDkategori)
+    PRIMARY KEY (idKategori)
     );
 
-CREATE TABLE supplier (
-    IDsupplier int(255) NOT NULL,
+> create table supplier (
+    idSupplier int(255) NOT NULL,
     nama varchar(255) NOT NULL,
     alamat varchar(255) NOT NULL,
     tlp varchar(255) NOT NULL,
     PRIMARY KEY (IDsupplier)
     );
 
-CREATE TABLE barang (
-    IDbarang int(255)NOT NULL,
+> create table barang (
+    idBarang int(255)NOT NULL,
     nama varchar(255) NOT NULL,
     jumlah int(255) NOT NULL,
     satuan varchar(255) NOT NULL,
     hargasatuan int(255) NOT NULL,
-    IDkategori int(255),
-    IDsupplier int(255),
-    PRIMARY KEY (IDbarang),
-    FOREIGN KEY (IDkategori) REFERENCES kategori(IDkategori),
-    FOREIGN KEY (IDsupplier) REFERENCES supplier(IDsupplier)
+    idKategori int(255),
+    idSupplier int(255),
+    PRIMARY KEY (idBarang),
+    FOREIGN KEY (idKategori) REFERENCES kategori(IDkategori),
+    FOREIGN KEY (idSupplier) REFERENCES supplier(IDsupplier)
     );
 
-CREATE TABLE barangkeluar (
+> create table barangkeluar (
 	idbarangkeluar INT(255) NOT NULL,
 	tglkeluar date NOT NULL,
 	jumlahkeluar VARCHAR(255) NOT NULL,
     	IDbarang int(255) NOT NULL,
-    	PRIMARY KEY (idbarangkeluar),
-    	FOREIGN KEY (IDbarang) REFERENCES barang(IDbarang),
+    	PRIMARY KEY (idBarangkeluar),
+    	FOREIGN KEY (idBarang) REFERENCES barang(idBarang),
 	reg_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     );
 
-CREATE TABLE barangmasuk (
+> create table barangmasuk (
 	idbarangmasuk INT(255) NOT NULL,
 	tglmasuk date NOT NULL,
 	jumlahmasuk VARCHAR(255) NOT NULL,
-    	IDbarang int(255) NOT NULL,
+    	idBarang int(255) NOT NULL,
     	PRIMARY KEY (idbarangmasuk),
-    	FOREIGN KEY (IDbarang) REFERENCES barang(IDbarang),
+    	FOREIGN KEY (IdBarang) REFERENCES barang(idBarang),
 	reg_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     );
+
+* INT
+* VARCHAR
+* TIMESTAMP
+* PRIMARY KEY 
+* FOREIGN KEY
+
+5. Kemudian isi table databasenya dengan perintah insert.
 
