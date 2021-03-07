@@ -9,6 +9,7 @@ penggunaan wildcard dalam pencarian informasi yang diinginkan menjadi lebih muda
 WHERE harga LIKE '50%';
 
 [[https://1.bp.blogspot.com/-DgnuTtaP650/YEDyDy9Zz8I/AAAAAAAANBA/4mccHkRBUe8fRb8MxFDFpLHtroDpB9XRACLcBGAsYHQ/s320/Screenshot_31.jpg]]
+
 [[https://1.bp.blogspot.com/-7GfMkj06h3Q/YEDyED36dpI/AAAAAAAANBI/VI8bulz-nXwOziXyAXlfJDheUUvs6mM3gCLcBGAsYHQ/s320/Screenshot_32.jpg]]
 
 Menemukan nilai apa pun yang dimulai dengan 50.
@@ -17,6 +18,7 @@ Menemukan nilai apa pun yang dimulai dengan 50.
 WHERE harga LIKE '%00%';
 
 [[https://1.bp.blogspot.com/-Jof2rDq1nNM/YEDyEQ0k7UI/AAAAAAAANBM/dru2czsdcacL_EsPoWJqGfyU38EJNMj5gCLcBGAsYHQ/s320/Screenshot_33.jpg]]
+
 [[https://1.bp.blogspot.com/-z8vWNfKwzrY/YEDyEsJv1wI/AAAAAAAANBQ/Nh8ITAzCh-kLz4QaAdhTIb3sD8HWFjPYwCLcBGAsYHQ/s320/Screenshot_34.jpg]]
 
 Menemukan nilai apa pun yang memiliki 00 di posisi mana pun.
