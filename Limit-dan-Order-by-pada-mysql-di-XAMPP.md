@@ -30,6 +30,7 @@ ASC digunakan untuk mengurutkan data secara menaik dari yang terkecil sampai yan
 > ORDER BY nama;
 
 [[https://1.bp.blogspot.com/-CgbHCGez8ZU/YEOyfLr77HI/AAAAAAAANC0/9QXU7aYLSz4MYzvFGAB8o-gmFD6A4O_zACLcBGAsYHQ/s0/Screenshot_2.jpg]]
+
 Pada kasus ini data akan diurutkan berdasarkan urutan abjad dan apabila ada nama yang serupa maka pengurutan ditentukan menggunakan ID
 
 > SELECT * FROM PPDB
@@ -37,6 +38,7 @@ Pada kasus ini data akan diurutkan berdasarkan urutan abjad dan apabila ada nama
 > ORDER By nhun;
 
 [[https://1.bp.blogspot.com/-hM5ebXEaVG4/YEOyf6vNYqI/AAAAAAAANC8/CQguAuwxy8AWih0CP_JUeZznnnHuYA8yQCLcBGAsYHQ/s320/Screenshot_5.jpg]]
+
 Jika datanya adalah angka maka data akan diurutkan berdasarkan angka depan data bukan jumlah total data.
 
 > SELECT * FROM PPDB
@@ -44,6 +46,7 @@ Jika datanya adalah angka maka data akan diurutkan berdasarkan angka depan data 
 > ORDER BY nama, nhun;
 
 [[https://1.bp.blogspot.com/-kSEt1eAFFAQ/YEPG4oZcLHI/AAAAAAAANDg/c7DiczLSXEQT4LudJSZgL0nlLVF82DGOQCLcBGAsYHQ/s320/Screenshot_7.png]]
+
 Pada kasus ini proses pengurutan berdasarkan 2 kondisi yaitu pada nama dan nhun.
 
 * Descending
@@ -53,4 +56,5 @@ Pada kasus ini proses pengurutan berdasarkan 2 kondisi yaitu pada nama dan nhun.
 > ORDER BY nama desc;
 
 [[https://1.bp.blogspot.com/-qJ89dnvnRfQ/YEOyfFc1dLI/AAAAAAAANCw/pCAjMDdejvMUh08Mqg2Td1bkPgAIHgvxgCLcBGAsYHQ/s0/Screenshot_3.jpg]]
+
 pada penggunaan descending hanya berbeda pada pengurutan datanya karena descending mengurutkan dari paling bawah ke atas.
