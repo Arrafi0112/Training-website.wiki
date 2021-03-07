@@ -52,5 +52,5 @@ Pada kasus ini proses pengurutan berdasarkan 2 kondisi yaitu pada nama dan nhun.
 
 > ORDER BY nama desc;
 
-[[bhttps://1.bp.blogspot.com/-qJ89dnvnRfQ/YEOyfFc1dLI/AAAAAAAANCw/pCAjMDdejvMUh08Mqg2Td1bkPgAIHgvxgCLcBGAsYHQ/s0/Screenshot_3.jpg]]
+[[https://1.bp.blogspot.com/-qJ89dnvnRfQ/YEOyfFc1dLI/AAAAAAAANCw/pCAjMDdejvMUh08Mqg2Td1bkPgAIHgvxgCLcBGAsYHQ/s0/Screenshot_3.jpg]]
 pada penggunaan descending hanya berbeda pada pengurutan datanya karena descending mengurutkan dari paling bawah ke atas.
